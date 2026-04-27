@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VK Store | Checkout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">VK.</a>
+            <nav class="nav-links">
+                <a href="index.html">Continuar Comprando</a>
+                <a href="#" id="link-login">Entrar</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container cart-page">
+        <div class="cart-layout">
+            
+            <div class="cart-items-section">
+                <div class="section-title" style="text-align: left; margin-bottom: 2rem;">
+                    <h3>Seu Carrinho</h3>
+                    <div class="line" style="margin: 10px 0 0 0;"></div>
+                </div>
+                
+                <div id="lista-itens-carrinho"></div>
+            </div>
+
+            <div class="cart-summary-section">
+                <div class="summary-box">
+                    <h3>Resumo do Pedido</h3>
+                    
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">R$ 0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="total-geral">R$ 0.00</span>
+                    </div>
+
+                    <button id="btn-comprar">Finalizar Compra</button>
+
+                    <div id="resultado-compra" class="status-card" style="display: none;">
+                        <h4 id="status-titulo"></h4>
+                        <p id="status-mensagem"></p>
+                        
+                        <div id="dados-frete" class="frete-info-box" style="display: none;">
+                            <div class="frete-detail">
+                                <span>Prazo:</span>
+                                <strong id="frete-prazo"></strong>
+                            </div>
+                            <div class="frete-detail">
+                                <span>Valor do Frete:</span>
+                                <strong id="frete-valor"></strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/carrinho.js"></script>
+</body>
+</html>

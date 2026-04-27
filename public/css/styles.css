@@ -1,0 +1,583 @@
+/* 🔹 Variáveis de Design (Design System) */
+:root {
+    --bg-color: #f8f9fa;
+    --text-main: #111111;
+    --text-light: #666666;
+    --accent-color: #000000;
+    --accent-hover: #333333;
+    --white: #ffffff;
+    --border-color: #eaeaea;
+    --font-main: 'Inter', sans-serif;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* 🔹 Reset Global */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* 🔹 Tipografia e Estrutura */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+    width: 100%;
+}
+
+/* 🔹 Cabeçalho Premium */
+.navbar {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.2rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+    color: var(--accent-color);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-links a {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-light);
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+.btn-cart {
+    background-color: var(--accent-color);
+    color: var(--white) !important;
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-cart:hover {
+    background-color: var(--accent-hover);
+}
+
+.hero {
+    /* Troque o 'center/cover' por 'top/cover' no final desta linha */
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3)), url('../img/banner.jpg') top/cover;
+    
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+    padding: 0 20px;
+}
+
+.hero-content h2 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 🔹 Botões */
+.btn-primary {
+    display: inline-block;
+    background-color: var(--white);
+    color: var(--accent-color);
+    padding: 1rem 2.5rem;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+button {
+    background-color: var(--accent-color);
+    color: var(--white);
+    border: none;
+    padding: 1rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    width: 100%;
+}
+
+button:hover {
+    background-color: var(--accent-hover);
+}
+
+/* 🔹 Seção de Produtos */
+main {
+    flex: 1;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.section-title .line {
+    width: 60px;
+    height: 4px;
+    background-color: var(--accent-color);
+    margin: 10px auto 0;
+}
+
+/* 🔹 Cards de Produto (Design Premium) */
+.grid-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.produto-card {
+    background-color: var(--white);
+    border-radius: 0px; /* Bordas retas dão um tom mais sério/fashion */
+    padding: 0;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.produto-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.produto-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.produto-card:hover img {
+    transform: scale(1.05);
+}
+
+.produto-info {
+    padding: 20px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.produto-info h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.produto-info p {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 20px;
+}
+
+.produto-info button {
+    margin-top: auto;
+}
+
+/* 🔹 Formulários (Ajuste para Login/Cadastro) */
+.form-container {
+    max-width: 450px;
+    margin: 4rem auto;
+    background: var(--white);
+    padding: 3rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 800;
+}
+
+form div {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    background-color: #fafafa;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    background-color: var(--white);
+}
+
+/* 🔹 Rodapé */
+footer {
+    background-color: var(--accent-color);
+    color: var(--white);
+    padding: 3rem 0;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-brand h2 {
+    font-size: 2rem;
+    letter-spacing: -2px;
+}
+
+.footer-links p {
+    color: #999;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   Telas de Autenticação (Split Layout)
+========================================= */
+
+/* Remove limites do body para a tela de auth ocupar tudo */
+.auth-wrapper {
+    display: flex;
+    min-height: 100vh;
+    width: 100vw;
+    background-color: var(--white);
+}
+
+/* Banner de imagem lateral */
+.auth-banner {
+    flex: 1.2;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: none; /* Escondido em telas pequenas */
+}
+
+/* Formulário centralizado */
+.auth-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem 8%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Headers do Login/Cadastro */
+.auth-header {
+    margin-bottom: 2.5rem;
+}
+
+.auth-header .logo {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+}
+
+.auth-header h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+    border: none;
+}
+
+.auth-header p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+/* Estilo Premium para os Inputs */
+.input-group {
+    margin-bottom: 1.8rem;
+}
+
+.input-group label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-light);
+    margin-bottom: 5px;
+}
+
+.input-group input {
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid var(--border-color);
+    border-radius: 0; /* Remove cantos arredondados */
+    background: transparent;
+    padding: 10px 0;
+    font-size: 1.1rem;
+    color: var(--text-main);
+    transition: border-color 0.3s ease;
+}
+
+/* Remove a borda padrão do navegador ao focar */
+.input-group input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: none;
+    background-color: transparent;
+}
+
+.input-group input::placeholder {
+    color: #cccccc;
+    font-weight: 300;
+}
+
+/* Links do rodapé da autenticação */
+.auth-footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--text-light);
+}
+
+.auth-footer a {
+    color: var(--accent-color);
+    font-weight: 800;
+    text-decoration: none;
+    margin-left: 5px;
+    border-bottom: 1px solid var(--accent-color);
+    transition: opacity 0.3s;
+}
+
+.auth-footer a:hover {
+    opacity: 0.7;
+}
+
+/* Media Query para exibir a foto no Computador */
+@media (min-width: 900px) {
+    .auth-banner {
+        display: block;
+    }
+}
+
+/* =========================================
+   Página de Carrinho (Checkout)
+========================================= */
+
+.cart-page {
+    padding-top: 3rem;
+}
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+/* Lista de Itens */
+.cart-item-row {
+    display: flex;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-color);
+    gap: 20px;
+}
+
+.cart-item-row img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    background: #eee;
+}
+
+.item-info h4 {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.item-info p {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.item-price {
+    margin-left: auto;
+    font-weight: 700;
+}
+
+/* Box de Resumo */
+.summary-box {
+    background-color: var(--white);
+    padding: 2.5rem;
+    border: 1px solid var(--border-color);
+    position: sticky;
+    top: 120px;
+}
+
+.summary-box h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    letter-spacing: -0.5px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    color: var(--text-light);
+}
+
+.summary-row.total {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-main);
+    font-weight: 800;
+    font-size: 1.2rem;
+}
+
+/* Cards de Status (Sucesso/Erro) */
+.status-card {
+    margin-top: 2rem;
+    padding: 20px;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.status-card h4 {
+    margin-bottom: 8px;
+    font-weight: 800;
+}
+
+.status-card p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.frete-info-box {
+    margin-top: 15px;
+    background: #fdfdfd;
+    border: 1px dashed #ddd;
+    padding: 15px;
+}
+
+.frete-detail {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+}
+
+/* Responsividade do Carrinho */
+@media (max-width: 900px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   Notificação Toast (Adicionado ao Carrinho)
+========================================= */
+.toast-notificacao {
+    visibility: hidden;
+    min-width: 250px;
+    background-color: var(--accent-color); /* Fundo preto elegante */
+    color: var(--white);
+    text-align: center;
+    border-radius: 4px;
+    padding: 16px;
+    position: fixed;
+    z-index: 1000;
+    right: 30px;
+    bottom: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s, transform 0.4s, visibility 0.4s;
+}
+
+.toast-notificacao.show {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+}
